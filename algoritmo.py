@@ -25,7 +25,7 @@ def dijkstra(G, s):
                menor = dist[i]
                u = i
        if u == None: break
-               
+
        C.append(u)
        O.remove(u)
        for (v, peso) in (G.vizinhos(u)):
@@ -37,3 +37,25 @@ def dijkstra(G, s):
    return dist,prev
 
 
+def BellmanFord(G,s):
+    dist = []
+    prev = []
+    for v in range(G.ordem()):
+         dist.append(INF)
+         prev.append(None)
+
+    dist[s] = 0
+    prev[s] = s
+    for k in range(G.numVertices - 1):
+        atualizou = False
+        for u in range(G.ordem()):
+             for (v, peso) in (G.vizinhos(u)):
+                 if dist[v] > dist[u] + peso:
+                     dist[v] = dist[u] + peso
+                     prev[v] = u
+                     atualizou = True
+
+        if atualizou == False:
+            break;    
+
+    return dist, prev
