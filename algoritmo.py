@@ -24,6 +24,8 @@ def dijkstra(G, s):
            if dist[i] < menor:
                menor = dist[i]
                u = i
+       if u == None: break
+               
        C.append(u)
        O.remove(u)
        for (v, peso) in (G.vizinhos(u)):
