@@ -35,3 +35,18 @@ def dijkstra(G, s):
    return dist,prev
 
 
+
+def BellmanFord(G,s):
+    dist = []
+    prev = []
+    for v in range(G.ordem()):
+         dist.append(INF)
+         prev.append(None)
+
+    dist[s] = 0
+    prev[s] = s
+    for k in range(G.numVertices - 1):
+        atualizou = False
+        for u in range(grafo.ordem()):
+    
+    
