@@ -55,7 +55,9 @@ def BellmanFord(G,s):
                      atualizou = True
 
         if atualizou == False:
-            break;        
+            break 
+
+    return dist,prev
            
     
     
