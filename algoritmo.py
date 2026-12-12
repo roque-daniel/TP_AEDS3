@@ -47,6 +47,15 @@ def BellmanFord(G,s):
     prev[s] = s
     for k in range(G.numVertices - 1):
         atualizou = False
-        for u in range(grafo.ordem()):
+        for u in range(G.ordem()):
+             for (v, peso) in (G.vizinhos(u)):
+                 if dist[v] > dist[u] + peso:
+                     dist[v] = dist[u] + peso
+                     prev[v] = u
+                     atualizou = True
+
+        if atualizou == False:
+            break;        
+           
     
     
