@@ -46,25 +46,25 @@ def BellmanFord(G,s):
     inicio = time.perf_counter() #contagem de tempo, para conferir se atinge o limite para os testes. Nao sendo do pseudocodigo, adicionado somente para mediçao.
     dist = []
     prev = []
-    for v in range(G.ordem()):
+    for v in range(G.ordem()):#carrega dist e prev em lista. Linha 1-3 pseudocodigo
          dist.append(INF)
          prev.append(None)
 
-    dist[s] = 0
+    dist[s] = 0 
     prev[s] = s
-    for k in range(G.numVertices - 1):
+    for k in range(G.numVertices - 1):# laço onde examina o vértice v - 1 vezes. linha 6 pseudocodigo
         if time.perf_counter() - inicio > TEMPO_LIMITE:
             return None, None  #conferir no main essa saida para retornar que excedeu o limite
         
-        atualizou = False
-        for u in range(G.ordem()):
-             for (v, peso) in (G.vizinhos(u)):
-                 if dist[v] > dist[u] + peso:
-                     dist[v] = dist[u] + peso
+        atualizou = False #variável que diz se em uma rodada k ocorreu atualização. linha 7 pseudocodigo.
+        for u in range(G.ordem()):# laço que percorre todos os vértices do grafo. linha  8 pseudocodigo.
+             for (v, peso) in (G.vizinhos(u)):#laço que percorre todos os viznhos de um vértice u. linha 9 pseudocodigo
+                 if dist[v] > dist[u] + peso:# verifica se distância de v e menor que distância de u + a distância de u a v. linha 10-13 pseudocodigo.
+                     dist[v] = dist[u] + peso 
                      prev[v] = u
                      atualizou = True
 
-        if atualizou == False:
+        if atualizou == False: # verfica se na rodada k ocorreu alguma  atualização,caso n acontece o algoritmo para. linha 14-15 pseudocodigo.
             break    
 
     return dist, prev
