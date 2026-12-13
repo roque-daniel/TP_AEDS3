@@ -1,10 +1,12 @@
 from estruturas_grafo import MatrizAdjacencias
 from estruturas_grafo import ListaAdjacencias
-
+import time
 
 INF = float('inf')
+TEMPO_LIMITE = 900
 
 def dijkstra(G, s):
+   inicio = time.perf_counter()
    dist = []
    prev = []
    for v in range(G.ordem()):
@@ -18,6 +20,9 @@ def dijkstra(G, s):
    C = []
    
    while( len(C) != G.ordem()):
+       if time.perf_counter() - inicio > TEMPO_LIMITE:
+           return None, None
+        
        menor = INF
        u = None
        for i in O:
@@ -38,6 +43,7 @@ def dijkstra(G, s):
 
 
 def BellmanFord(G,s):
+    inicio = time.perf_counter()
     dist = []
     prev = []
     for v in range(G.ordem()):
@@ -47,6 +53,9 @@ def BellmanFord(G,s):
     dist[s] = 0
     prev[s] = s
     for k in range(G.numVertices - 1):
+        if time.perf_counter() - inicio > TEMPO_LIMITE:
+            return None, None
+        
         atualizou = False
         for u in range(G.ordem()):
              for (v, peso) in (G.vizinhos(u)):
@@ -56,6 +65,6 @@ def BellmanFord(G,s):
                      atualizou = True
 
         if atualizou == False:
-            break;    
+            break    
 
     return dist, prev
